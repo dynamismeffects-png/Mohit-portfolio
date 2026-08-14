@@ -1,0 +1,4 @@
+node_modules
+dist
+.pnpm-store
+public/videos/motion-graphics-reel.mp4
