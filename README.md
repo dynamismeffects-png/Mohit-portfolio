@@ -30,4 +30,4 @@ This repository contains the source code for my personal portfolio website. It s
    ```
 
 ## 🌐 Live Preview
-(Add your live deployment link here once deployed!)
+https://mohit-portfolio-sandy.vercel.app/
