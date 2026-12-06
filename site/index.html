@@ -182,9 +182,9 @@ nav.dk .tlt a.on{background:rgba(242,242,240,.92);color:#0e0e0e}
 @media (max-width:860px){.mn{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px;padding:18px}.mn .tx h3{font-size:34px}.mn .tx h3 br{display:none}.mn .tx p{margin:8px auto 0;font-size:14px}.fxp{display:none}.ph2{gap:0}.ph2 div{height:min(28svh,260px)!important}.ph2 div:first-child{margin-right:-11vw}.ph2 div:last-child{margin-left:-11vw}.ph2 div.main{height:min(47svh,440px)!important}.ph2 div:not(.main) span{display:none}.tb .dots{display:none}.lane i{font-size:10px;padding:7px 5px}}
 
 /* INTRO */
-.intro{padding:clamp(110px,13vw,190px) 0 clamp(70px,8vw,120px)}
-.lit{font-size:clamp(28px,3.7vw,58px);font-weight:500;letter-spacing:-.012em;line-height:1.12;margin:22px 0 0;max-width:20em}
-.lit span{color:#cfcfca;transition:color .25s}.lit span.on{color:var(--ink)}
+.intro{padding:clamp(90px,11vw,170px) 0 clamp(70px,8vw,120px)}
+.lit{font-size:clamp(28px,3.7vw,58px);font-weight:500;letter-spacing:.012em;word-spacing:.04em;line-height:1.18;margin:22px 0 0;max-width:20em}
+.lit span{color:#d6d6d1;transition:color .35s}.lit span.on{color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(50px,6vw,90px)}
 .stat{background:var(--card);border-radius:var(--r);padding:24px 22px 22px;border:1px solid var(--line)}
 .stat b{display:block;font-size:clamp(40px,4.4vw,68px);font-weight:500;letter-spacing:-.025em;line-height:1}
@@ -666,9 +666,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="phd" id="phd"></div></div>
 </div></div></section>
 
-<section class="intro"><div class="wrap">
+<section class="intro" id="intro"><div class="wrap">
   <div class="eyebrow" data-r data-hi="परिचय">About</div>
-  <p class="lit" id="lit">I’m Mohit Kumar, a [[video editor]] and [[graphic designer]] from Agra. I turn market data, product stories and brand ideas into [[reels,]] [[motion graphics,]] [[carousels]] and [[identities]] that people actually stop scrolling for.</p>
+  <p class="lit" id="lit">I am Mohit Kumar, a [[video editor]] and [[graphic designer]] from Agra. I turn market data, product stories and brand ideas into [[reels,]] [[motion graphics,]] [[carousels]] and [[identities]] that people actually stop scrolling for.</p>
 </div></section>
 
 <section class="svc" id="services"><div class="wrap">
@@ -1106,7 +1106,7 @@ let rT;const rem=()=>{clearTimeout(rT);rT=setTimeout(measure,120)};new ResizeObs
 function frame(){const y=scrollY;
   if(y!==lastY){lastY=y;
     if(y+H>SRt&&y<SRt+SRh){const p=RM?1:clamp((y+H*.95-SRt)/(H*.95)),e=1-Math.pow(1-p,1.6),s=.8+.2*e;card.style.transform=`scale(${s.toFixed(4)})`;card.style.borderRadius=(44-16*e).toFixed(1)+'px';ecS.textContent=(s*100).toFixed(1)+'%'}
-    if(y+H>LTt&&y<LTt+LTh+H){const p=clamp((y+H*.82-LTt)/(LTh+H*.35));const n=Math.round(p*litW.length);litW.forEach((w,i)=>{const on=i<n;if(w._on!==on){w._on=on;w.classList.toggle('on',on)}})}
+    if(y+H>LTt&&y<LTt+LTh+H){const p=clamp((y+H*.9-LTt)/(LTh+H*.45));const n=Math.round(p*litW.length);litW.forEach((w,i)=>{const on=i<n;if(w._on!==on){w._on=on;w.classList.toggle('on',on)}})}
     nav.classList.toggle('sc',y>40);const fr=$('.rf').getBoundingClientRect().top;nav.classList.toggle('dk',fr<70);dockUp(y)}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
