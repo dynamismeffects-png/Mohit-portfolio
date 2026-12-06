@@ -147,9 +147,9 @@ nav.dk .tlt a.on{background:rgba(242,242,240,.92);color:#0e0e0e}
 @media (max-width:760px){.hside{display:none}.hbot{bottom:22px;gap:16px 22px;font-size:13px}.slot .l{filter:none!important}.brand .nav-tag{display:none}.hl{font-size:10.2vw;line-height:1.06}.hero{padding-bottom:110px}}
 
 /* SHOWREEL = editor window */
-.sr{position:relative;height:260vh}
-.sr .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
-.srcard{position:relative;width:calc(100vw - 24px);height:calc(100svh - 24px);border-radius:28px;background:#0e0e0e;color:#f2f2f0;overflow:hidden;transform:scale(.6);will-change:transform;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.sr{position:relative;padding:12px 0}
+.sr .st{position:relative;display:grid;place-items:center}
+.srcard{position:relative;width:calc(100vw - 24px);height:min(calc(100svh - 24px),900px);min-height:620px;border-radius:28px;background:#0e0e0e;color:#f2f2f0;overflow:hidden;transform:scale(.88);opacity:.4;transition:transform 1.1s cubic-bezier(.2,.9,.2,1),opacity .8s,border-radius 1.1s;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tb{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:#8a8a86}
 .tb .dots{display:flex;gap:6px}.tb .dots i{width:10px;height:10px;border-radius:50%;background:#3a3a38}
 .tb .fn{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -413,6 +413,7 @@ html[lang=hi] .h2{letter-spacing:-.005em;line-height:1.12}
 .rf h2 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:5px;border-radius:5px;background:#f2f2f0;transform-origin:left;transform:scaleX(0);animation:rbar 3.4s cubic-bezier(.65,0,.25,1) infinite}
 @keyframes rend{0%{clip-path:inset(0 100% 0 0);opacity:1}55%,85%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes rbar{0%{transform:scaleX(0);opacity:1}55%,85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.srcard.on{transform:none;opacity:1}
 /* VIDEO PANEL */
 .vid{margin:0 12px;border-radius:32px;background:#0e0e0e;color:#f2f2f0;padding:clamp(80px,9vw,140px) 0 clamp(60px,7vw,110px)}
 .vid .eyebrow{color:#9c9c98}.vid .eyebrow::before{background:#f2f2f0}
@@ -1091,6 +1092,8 @@ fb.addEventListener('click',fReveal);fb.addEventListener('keydown',e=>{if(!fStat
 /* ===== copy email ===== */
 $$('.cpy').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied ✓';b.classList.add('ok')}catch(_){b.textContent='dynamismeffects@gmail.com'}setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1800)}));
 
+
+
 /* ===== autoplay videos only while visible ===== */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v._vis=e.isIntersecting;if(lbx.classList.contains('open'))return;e.isIntersecting&&!RM?v.play().catch(()=>{}):v.pause()}),{threshold:.35});
 $$('video[data-auto]').forEach(v=>vio.observe(v));
@@ -1102,11 +1105,14 @@ measure();addEventListener('load',measure);document.fonts&&document.fonts.ready.
 let rT;const rem=()=>{clearTimeout(rT);rT=setTimeout(measure,120)};new ResizeObserver(rem).observe(document.body);addEventListener('resize',rem);
 function frame(){const y=scrollY;
   if(y!==lastY){lastY=y;
-    if(y+H>SRt-H&&y<SRt+SRh){const p=clamp((y-SRt+H*.6)/(SRh-SRs+H*.6));const s=lerp(.6,1,ease(clamp(p/.6)));card.style.transform=`scale(${s})`;card.style.borderRadius=(28/s)+'px';ecS.textContent=(s*100).toFixed(1)+'%';const q=clamp((p-.15)/.85),fr=Math.round(q*45*25);ecT.textContent=`00:00:${pad(Math.floor(fr/25))}:${pad(fr%25)}`;phd.style.transform=`translateX(${50+q*(tl.clientWidth-66)}px)`;const hc=Math.min(2,Math.floor(q*3));if(hc!==hotC){hotC=hc;v1c.forEach((c,i)=>c.classList.toggle('hot',i===hc))}}
+    if(!card._io){card._io=1;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)card.classList.add('on')}),{threshold:.25}).observe(card)}
     if(y+H>LTt&&y<LTt+LTh+H){const p=clamp((y+H*.82-LTt)/(LTh+H*.35));const n=Math.round(p*litW.length);litW.forEach((w,i)=>{const on=i<n;if(w._on!==on){w._on=on;w.classList.toggle('on',on)}})}
     nav.classList.toggle('sc',y>40);const fr=$('.rf').getBoundingClientRect().top;nav.classList.toggle('dk',fr<70);dockUp(y)}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
+/* ===== showreel timeline follows the middle video ===== */
+(function srLoop(){const v=$('#ph2 .main video');if(v&&v.duration){const q=v.currentTime/v.duration,fr=Math.round(v.currentTime*25);ecT.textContent=`00:00:${pad(Math.floor(fr/25))}:${pad(fr%25)}`;phd.style.transform=`translateX(${50+q*(tl.clientWidth-66)}px)`;const hc=Math.min(2,Math.floor(q*3));if(hc!==hotC){hotC=hc;v1c.forEach((c,i)=>c.classList.toggle('hot',i===hc))}}requestAnimationFrame(srLoop)})();
+ecS.textContent='100.0%';
 
 /* ===== smooth scroll ===== */
 let lenis=null;
